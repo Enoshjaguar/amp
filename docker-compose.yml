@@ -1,0 +1,26 @@
+
+
+services:
+  backend:
+    build: ./server
+    container_name: amb-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./server/.env
+    networks:
+      - amb-network
+
+  frontend:
+    build: ./client
+    container_name: amb-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - amb-network
+
+networks:
+  amb-network:
+    driver: bridge
